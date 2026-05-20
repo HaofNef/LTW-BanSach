@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="copyright" content="">
+    <title>@ViewBag.Title</title>
+    <link rel="icon" type="image/png" href="~/images/favicon.png">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="~/Content/bootstrap.css">
+    <link rel="stylesheet" href="~/Content/magnific-popup.min.css">
+    <link rel="stylesheet" href="~/Content/font-awesome.css">
+    <link rel="stylesheet" href="~/Content/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="~/Content/themify-icons.css">
+    <link rel="stylesheet" href="~/Content/niceselect.css">
+    <link rel="stylesheet" href="~/Content/animate.css">
+    <link rel="stylesheet" href="~/Content/flex-slider.min.css">
+    <link rel="stylesheet" href="~/Content/owl-carousel.css">
+    <link rel="stylesheet" href="~/Content/slicknav.min.css">
+    <link rel="stylesheet" href="~/Content/reset.css">
+    <link rel="stylesheet" href="~/Content/css.css">
+    <link rel="stylesheet" href="~/Content/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header shop">
+        <div class="header-inner">
+            <div class="container">
+                <div class="cat-nav-head">
+                    <div class="row">
+                        <div class="col-lg-9 col-12">
+                            <div class="menu-area">
+                                <!-- Main Menu -->
+                                <nav class="navbar navbar-expand-lg">
+                                    <div class="navbar-collapse">
+                                        <div class="nav-inner">
+                                            <ul class="nav main-menu menu navbar-nav">
+                                                <li class="active"><a href="@Url.Action("Index","Admin")">Trang Chủ</a></li>
+                                                <li><a href="@Url.Action("Sach","Admin")">Quản Lý Sách</a></li>
+                                                <li><a href="@Url.Action("DonHang","Admin")">Đơn Hàng</a></li>
+                                                <li><a href="@Url.Action("Loai","Admin")">Loại Sách</a></li>
+                                                <li><a href="@Url.Action("NXB","Admin")">Hãng Sách</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </nav>
+                                <!-- End Main Menu -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- End Header -->
+    <!-- Product Area -->
+    <div class="product-area section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Product Area -->
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Footer Top -->
+        <div class="footer-top section">
+            <div class="container">
+                <div class="row">
+                    <!-- About Section -->
+                    <div class="col-lg-5 col-md-6 col-12">
+                        <div class="single-footer about">
+                            <div class="logo">
+                                <a href="@Url.Action("Index","BookStore")">
+                                    <img src="~/images/Buma-logo (1).png" alt="Buma Logo">
+                                </a>
+                            </div>
+                            <p>Website bán sách trực tuyến của Buma Store, hỗ trợ 24/7 cùng nhiều ưu đãi hấp dẫn. Luôn cập nhật mới nhiều loại sách.</p>
+                            <p>Cần hỗ trợ liên hệ với chúng tôi: <a href="tel:1900636467">190 063 6467</a></p>
+                        </div>
+                    </div>
+                    <!-- Services -->
+                    <div class="col-lg-2 col-md-6 col-12">
+                        <div class="single-footer links">
+                            <h4>DỊCH VỤ</h4>
+                            <ul>
+                                <li><a href="#">Điều khoản sử dụng</a></li>
+                                <li><a href="#">Chính sách bảo mật thông tin</a></li>
+                                <li><a href="#">Chính sách thanh toán</a></li>
+                                <li><a href="#">Giới thiệu Buma</a></li>
+                                <li><a href="#">Hệ thống trung tâm</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Support -->
+                    <div class="col-lg-2 col-md-6 col-12">
+                        <div class="single-footer links">
+                            <h4>HỖ TRỢ</h4>
+                            <ul>
+                                <li><a href="#">Chính sách đổi trả</a></li>
+                                <li><a href="#">Chính sách bảo hành</a></li>
+                                <li><a href="#">Chính sách vận chuyển</a></li>
+                                <li><a href="#">Chính sách khách sỉ</a></li>
+                                <li><a href="#">Xuất hóa đơn</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Contact -->
+                    <div class="col-lg-3 col-md-6 col-12">
+                        <div class="single-footer social">
+                            <h4>LIÊN HỆ</h4>
+                            <ul class="contact">
+                                <li>60 - 62 Lê Lợi, Quận 1, TP. HCM, Việt Nam</li>
+                                <li>Email: <a href="mailto:cskh@buma.com.vn">cskh@buma.com.vn</a></li>
+                                <li>Hotline: <a href="tel:1900636467">190 063 6467</a></li>
+                            </ul>
+                            <ul class="social-icons">
+                                <li><a href="#"><i class="ti-facebook"></i></a></li>
+                                <li><a href="#"><i class="ti-youtube"></i></a></li>
+                                <li><a href="#"><i class="ti-twitter"></i></a></li>
+                                <li><a href="#"><i class="ti-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Bottom -->
+        <div class="copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 col-12">
+                        <p>&copy; 2021 Buma Store - Hotline: 190 063 6467</p>
+                    </div>
+                    <div class="col-lg-6 col-12">
+                        <div class="right">
+                            <img src="~/images/payment-method.png" alt="Payment Methods">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer -->
+    <!-- JS Files -->
+    <script src="~/Scripts/jquery.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="https://cdn.tiny.cloud/1/your-key/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({ selector: 'textarea' });
+    </script>
+</body>
+</html>

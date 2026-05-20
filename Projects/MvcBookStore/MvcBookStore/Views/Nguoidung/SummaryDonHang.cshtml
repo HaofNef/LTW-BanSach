@@ -1,0 +1,31 @@
+﻿@model IEnumerable<MvcBookStore.Models.CHITIETDONTHANG>
+
+<h2>Tổng hợp đơn hàng</h2>
+
+<p>Số lượng sản phẩm: @ViewBag.TotalQuantity</p>
+<p>Tổng giá trị: @ViewBag.TotalAmount.ToString("C")</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tiêu đề sách</th>
+            <th>Số lượng</th>
+            <th>Đơn giá</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.SACH.TieuDe</td>
+                <td>@item.Soluong</td>
+                <td>@item.Dongia.ToString("C")</td>
+                <td>
+                    @Html.ActionLink("Sửa", "Edit", "Nguoidung", new { id = item.MaDonHang }, null) |
+                    @Html.ActionLink("Xóa", "Delete", "Nguoidung", new { id = item.MaDonHang }, new { onclick = "return confirm('Bạn có chắc chắn muốn xóa?');" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

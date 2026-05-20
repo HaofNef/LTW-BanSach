@@ -1,0 +1,38 @@
+﻿@model MvcBookStore.Models.DonHangViewModel
+
+<h2>Chi tiết đơn hàng</h2>
+
+<div>
+    <h3>Thông tin đơn hàng</h3>
+    <p>Mã đơn hàng: @Model.DonHang.MaDonHang</p>
+    <p>Ngày đặt: @Model.DonHang.Ngaydat</p>
+    <p>Ngày giao: @(Model.DonHang.Ngaygiao.HasValue ? Model.DonHang.Ngaygiao.Value.ToString("dd/MM/yyyy") : "Chưa giao")</p>
+    <p>Trạng thái: @Model.DonHang.Tinhtranggiaohang</p>
+</div>
+
+<h3>Chi tiết các sản phẩm</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Số lượng</th>
+            <th>Đơn giá</th>
+            <th>Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ChiTietDonHang)
+        {
+            <tr>
+                <td>@item.SACH.Tensach</td>
+                <td>@item.Soluong</td>
+                <td>@String.Format("{0:0,0} đ", item.Dongia)</td>
+                <td>@String.Format("{0:0,0} đ", item.Soluong * item.Dongia)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p><strong>Tổng tiền: @String.Format("{0:0,0} đ", Model.ChiTietDonHang.Sum(ct => ct.Soluong * ct.Dongia))</strong></p>
+
+<a href="@Url.Action("DonHang", "Nguoidung")" class="btn btn-primary">Quay lại đơn hàng</a>

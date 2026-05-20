@@ -1,0 +1,89 @@
+﻿@using MvcBookStore.Models
+@model List<Giohang>
+
+@{
+    ViewBag.Title = "Xác Nhận Đặt Hàng";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Xác Nhận Đặt Hàng</h2>
+
+    <!-- Bảng Thông Tin Sản Phẩm -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5>Thông Tin Sản Phẩm</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover text-center">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Tên Sản Phẩm</th>
+                        <th>Ảnh Bìa</th>
+                        <th>Số Lượng</th>
+                        <th>Đơn Giá</th>
+                        <th>Thành Tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.sTensach</td>
+                            <td>
+                                <img src="~/images/anhsp/@item.sAnhbia" alt="Ảnh sản phẩm" class="img-fluid img-thumbnail" style="max-width: 120px; max-height: 180px; object-fit: cover;" />
+                            </td>
+                            <td>@item.iSoluong</td>
+                            <td>@String.Format("{0:#,##0} ₫", item.dDonggia)</td>
+                            <td>@String.Format("{0:#,##0} ₫", item.dThanhtien)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <a href="@Url.Action("GioHang", "Giohang")" class="btn btn-primary">
+                <i class="fa fa-arrow-left"></i> Trở về Giỏ Hàng
+            </a>
+        </div>
+    </div>
+
+    <!-- Thông Tin Đặt Hàng -->
+    @if (Session["Taikhoan"] is KHACHHANG kh)
+    {
+        <form method="post" action="@Url.Action("DatHang", "Giohang")">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5>Thông Tin Đặt Hàng</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th>Họ tên khách hàng:</th>
+                            <td>@kh.HoTen</td>
+                        </tr>
+                        <tr>
+                            <th>Địa chỉ:</th>
+                            <td>@kh.DiachiKH</td>
+                        </tr>
+                        <tr>
+                            <th>Số điện thoại:</th>
+                            <td>@kh.DienthoaiKH</td>
+                        </tr>
+                        <tr>
+                            <th>Ngày đặt:</th>
+                            <td>@DateTime.Now.ToShortDateString()</td>
+                        </tr>
+                        <tr>
+                            <th>Ngày giao hàng:</th>
+                            <td>
+                                <input type="date" name="Ngaygiao" class="form-control" required />
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="text-center">
+                        <input type="submit" value="Đồng ý đặt hàng" class="btn btn-success btn-lg" />
+                    </div>
+                </div>
+            </div>
+        </form>
+    }
+</div>

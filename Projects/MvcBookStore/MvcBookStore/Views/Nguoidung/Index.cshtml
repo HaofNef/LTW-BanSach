@@ -1,0 +1,55 @@
+﻿@model MvcBookStore.Models.KHACHHANG
+
+@{
+    ViewBag.Title = "Thông tin Khách Hàng";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="container">
+    <h2 class="text-center mt-4">Thông tin Khách Hàng</h2>
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-primary text-white">
+            <h5>Chi tiết Khách Hàng</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4 font-weight-bold">Họ và Tên</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.HoTen)</dd>
+
+                        <dt class="col-sm-4 font-weight-bold">Tài khoản</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Taikhoan)</dd>
+
+                        <dt class="col-sm-4 font-weight-bold">Email</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Email)</dd>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4 font-weight-bold">Địa chỉ</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.DiachiKH)</dd>
+
+                        <dt class="col-sm-4 font-weight-bold">Điện thoại</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.DienthoaiKH)</dd>
+
+                        <dt class="col-sm-4 font-weight-bold">Ngày sinh</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Ngaysinh)</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-between">
+        <!-- Nút chỉnh sửa thông tin -->
+        <a href="@Url.Action("Edit", new { id = Model.MaKH })" class="btn btn-warning">
+            <i class="fa fa-edit"></i> Chỉnh sửa thông tin
+        </a>
+
+        <!-- Nút xem đơn hàng -->
+        <a href="@Url.Action("DonHangSummary", "Nguoidung")" class="btn btn-primary">
+            <i class="fa fa-shopping-cart"></i> Xem đơn hàng của bạn
+        </a>
+    </div>
+</div>

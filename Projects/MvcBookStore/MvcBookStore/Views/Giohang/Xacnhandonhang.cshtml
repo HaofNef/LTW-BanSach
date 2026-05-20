@@ -1,0 +1,50 @@
+﻿@{
+    ViewBag.Title = "Xác nhận đơn hàng";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="container mt-5">
+    <!-- Bảng thông báo xác nhận đơn hàng -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5>Xác Nhận Đơn Hàng Thành Công</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-striped text-center">
+                <thead class="thead-light">
+                    <tr>
+                        <th colspan="2">Thông Tin Đơn Hàng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Trạng Thái Đơn Hàng:</strong></td>
+                        <td><span class="text-success">Đã được xác nhận!</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Thông Tin Vận Chuyển:</strong></td>
+                        <td><span class="text-primary">Bạn sẽ nhận thông tin vận chuyển về sản phẩm sớm nhất!</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ngày Đặt:</strong></td>
+                        <td>@DateTime.Now.ToShortDateString()</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ngày Giao Hàng Dự Kiến:</strong></td>
+                        <td>
+                            <!-- Ngày giao hàng dự kiến là 5 ngày từ ngày hiện tại -->
+                            <input type="date" class="form-control" disabled value="@DateTime.Now.AddDays(5).ToString("yyyy-MM-dd")" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Link về trang chủ -->
+            <div class="text-center">
+                <h5 class="text-primary">
+                    @Html.ActionLink("Về Trang Chủ", "Index", "BookStore", null, new { @class = "btn btn-primary" })
+                </h5>
+            </div>
+        </div>
+    </div>
+</div>
